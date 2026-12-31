@@ -2,6 +2,8 @@
 
 本仓库提供 Hexas 的类型化进程配置基础设施，不兼容旧 go-zero `core/conf` 或旧版 hexas-config API。
 
+先读[知识库索引](docs/kb/README.md)与[当前状态](docs/kb/status.md)。参照[工作区知识库规则](../../Analysis/FF-AnalysisSkill/KNOWLEDGE_BASE_RULES.md)同步对应主题和索引，约束与实现不一致时保留约束并提请确认。
+
 ## 设计边界
 
 - 公开核心是 `Source`、`WatchSource`、`Manager[T]`、`Snapshot[T]`、`Change[T]`。

@@ -2,6 +2,8 @@
 
 `hexas-config` 是 Hexas 游戏服务的类型化进程配置库。它使用显式默认值、有序配置来源、严格 YAML 解码、业务校验和原子快照发布，不提供旧 go-zero 配置 API 的兼容层。
 
+[知识库](docs/kb/README.md) · [加载与监听](docs/kb/architecture.md) · [回调持锁问题](docs/kb/status.md)
+
 ## 安装
 
 ```bash
@@ -27,7 +29,7 @@ typed defaults
   -> Watcher notifications
 ```
 
-任一步失败都会保留上一版有效快照，并且不会通知订阅者。
+发布前的读取、解码或校验失败会保留上一版有效快照，不通知订阅者。发布后的回调错误不会撤回已发布的快照。详见[加载顺序](docs/kb/architecture.md)。
 
 ## 静态配置
 
@@ -117,9 +119,4 @@ err := snapshot.DumpTo(writer, config.WithSensitiveKeys("payment.signing_materia
 
 ## 验证
 
-```bash
-go fmt ./...
-go vet ./...
-go test -race ./...
-git diff --check
-```
+见[本地构建与验证](docs/kb/runbook.md)及[工程要求](AGENTS.md#验证)。
