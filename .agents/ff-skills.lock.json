@@ -1,0 +1,13 @@
+{
+  "files": {
+    "ff-architecture-review/SKILL.md": "2d191ae64fd2e43063373605e6dbafcd86690046dfe000c11359da8cc75c5c20",
+    "ff-debugging/SKILL.md": "39fce46ba9fdd30211c490ddb0c766e906690f7ed25d5497423f85bc1cfb8e14",
+    "ff-github-actions/SKILL.md": "f4dd5b21e45391bf31526def74e9079df0e72d55c86fd567fc449aa613c24acf",
+    "ff-go-concurrency/SKILL.md": "5f23672fd9e8f7436a369eade79ef930f68b62a79049a81495825eb287c0b28d",
+    "ff-go-review/SKILL.md": "88b9bd066d1ea14de2d236c35625dc390edbbdacdb960df6f53f26816623d1a3",
+    "ff-go-testing/SKILL.md": "86652029c6b632837af51dde0866f31613853b55ae441d68b2ba9d2c35a1491c",
+    "ff-tdd/SKILL.md": "096dd40d29b91a7966109430dea359cd27ec50e9a9a2fa43979281a56863e418",
+    "ff-verification/SKILL.md": "6431c59d40abf88858a4eacb30e88c455791bc15fa59750695dfc6fa5da57820"
+  },
+  "schema": 1
+}
