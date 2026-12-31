@@ -13,10 +13,16 @@ description: 评估跨模块改动、服务拆分或接口重构的责任边界�
 2. 在调用方找一个真实变更。例如字段新增是否同时要求改两套手写类型，或重试是否会在两个模块分别记账。列出实现位置、现有回归用例和仍未证明的环节。
 3. 试着把一个抽象内联到调用方。若调用者因此必须了解存储、锁或协议细节，保留这些细节的封装。若只是多一层转发，比较删除和保留的实际代价。
 
+## 用可独立验证的行为比较边界
+
+列出对外接口允许验证的决定，以及测试这些决定必须启动的依赖。以 FF-Ops 的 `scripts/release_route.py` 为例，`resolve` 计算目标，`verify` 检查期望目标和写入作业，实际 Git 写入由调用方处理。先用同一条 staging 通知推演两种模式，再让期望目标与计算结果不符，验证写入前就被拒绝。
+
+比较保留和合并接口时，检查能否继续离线验证路由与拒绝条件、调用者要知道哪些环境细节，以及新加发布模式时必须同时修改几处。若整合后能减少重复判断且仍可隔离外部写入，给出具体的测试入口和受影响的调用方。不要仅按函数长度判断。
+
 ## 给出建议
 
 按同一条业务路径比较保持原状与最小改动。列出受影响的仓库、旧调用方的兼容期、第一项可独立验证的变化和回退边界。对 FF 系统尤其要区分员工身份与业务授权、游戏事实与分析副本、制品生成与生产同步。实际归属以目标仓契约为准。
 
 评审请求交付有证据的发现及建议，涉及已生效约束的变更按 [KBRules.md](../../../KBRules.md) 处理。
 
-方法参考 [mattpocock/skills · codebase-design](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design/SKILL.md)。
+方法参考 [mattpocock/skills · codebase-design](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design/SKILL.md) 和[架构改进案例](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture/SKILL.md)。
